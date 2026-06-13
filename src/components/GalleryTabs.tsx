@@ -7,18 +7,18 @@ import styles from "./GalleryTabs.module.css";
 const categories = ["All", "Blouses", "Chudidhars", "Gowns", "Lehengas", "Kurtis"];
 
 const galleryData = [
-    { id: 1, category: "Blouses", src: "/images/blouse-1.png", title: "Bridal Gold Blouse" },
-    { id: 2, category: "Chudidhars", src: "/images/chudi-1.png", title: "Anarkali Suit" },
-    { id: 3, category: "Gowns", src: "/images/gown-1.png", title: "Evening Gown" },
-    { id: 4, category: "Blouses", src: "/images/blouse-2.png", title: "Designer Silk Blouse" },
-    { id: 5, category: "Chudidhars", src: "/images/chudi-2.png", title: "Casual Salwar" },
-    { id: 6, category: "Lehengas", src: "/images/service-gown.png", title: "Wedding Lehenga" },
-    { id: 7, category: "Kurtis", src: "/images/service-chudidhar.png", title: "Office Wear Kurti" },
-    { id: 8, category: "Blouses", src: "/images/blouse-1.png", title: "Embroidered Blouse" },
-    { id: 9, category: "Chudidhars", src: "/images/chudi-1.png", title: "Party Wear Suit" },
-    { id: 10, category: "Gowns", src: "/images/gown-1.png", title: "Cocktail Gown" },
-    { id: 11, category: "Blouses", src: "/images/blouse-2.png", title: "Velvet Blouse" },
-    { id: 12, category: "Lehengas", src: "/images/service-gown.png", title: "Reception Lehenga" },
+    { id: 1, category: "Blouses", src: "/images/aari-bridal-new.png", title: "Bridal Maggam Blouse" },
+    { id: 2, category: "Chudidhars", src: "/images/salwar-designer.png", title: "Designer Anarkali Suit" },
+    { id: 3, category: "Gowns", src: "/images/gown-reception.png", title: "Reception Evening Gown" },
+    { id: 4, category: "Blouses", src: "/images/blouse-designer.png", title: "Designer Back Neck Blouse" },
+    { id: 5, category: "Chudidhars", src: "/images/chudi-1.png", title: "Elegant Salwar Kameez" },
+    { id: 6, category: "Lehengas", src: "/images/lehenga-bridal.png", title: "Royal Wedding Lehenga" },
+    { id: 7, category: "Kurtis", src: "/images/salwar-designer.png", title: "Casual Floral Kurti" },
+    { id: 8, category: "Blouses", src: "/images/aari-bridal-new.png", title: "Intricate Aari Sleeve Work" },
+    { id: 9, category: "Chudidhars", src: "/images/chudi-1.png", title: "Party Wear Chudidhar" },
+    { id: 10, category: "Gowns", src: "/images/gown-reception.png", title: "Embellished Flare Gown" },
+    { id: 11, category: "Blouses", src: "/images/blouse-designer.png", title: "Embroidered Silk Blouse" },
+    { id: 12, category: "Lehengas", src: "/images/lehenga-bridal.png", title: "Reception Lehenga Set" },
 ];
 
 interface GalleryTabsProps {

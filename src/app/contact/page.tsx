@@ -15,42 +15,41 @@ export default function ContactPage() {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        alert("Enquiry sent successfully! We will get back to you soon.");
+        alert("Thank you! Your boutique enquiry has been sent successfully. Our chief designer will contact you within 24 hours.");
         setFormData({ name: '', email: '', phone: '', service: 'Blouse Stitching', message: '' });
     };
 
     return (
         <>
             <Navbar />
-            <main className={styles.contactContainer}>
+            <main className={`${styles.contactContainer} animate-fade-in`}>
                 <section className={styles.infoSide}>
                     <h1>Get in Touch</h1>
-                    <p style={{ marginBottom: '4rem', fontSize: '1.2rem', color: '#eee' }}>
-                        Whether it&apos;s for your big day or a personalized style update, 
-                        we are here to help you shine.
+                    <p style={{ marginBottom: '4rem', fontSize: '1.2rem', color: 'rgba(255, 255, 255, 0.85)', lineHeight: '1.8' }}>
+                        Ready to design your perfect outfit? Reach out to our design studio on WGC Road, Thoothukudi, or send us an enquiry online. We will help you shine on your special day.
                     </p>
 
                     <div className={styles.contactDetail}>
                         <span className={styles.icon}>📍</span>
                         <div className={styles.detailContent}>
-                            <h3>Our Studio</h3>
-                            <p>Plot No. 45, MG Road, Anna Nagar East,<br />Chennai - 600102</p>
+                            <h3>Our Boutique Studio</h3>
+                            <p>Plot No. 45, WGC Road,<br />Opp. Cathedral Church,<br />Thoothukudi - 628002</p>
                         </div>
                     </div>
 
                     <div className={styles.contactDetail}>
                         <span className={styles.icon}>📞</span>
                         <div className={styles.detailContent}>
-                            <h3>Call Us</h3>
-                            <p>+91 98765 43210<br />Mon - Sat: 10:00 AM - 8:00 PM</p>
+                            <h3>Call/WhatsApp</h3>
+                            <p>+91 98765 43210<br />+91 98765 43211<br />Mon - Sat: 10:00 AM - 8:00 PM</p>
                         </div>
                     </div>
 
                     <div className={styles.contactDetail}>
                         <span className={styles.icon}>✉️</span>
                         <div className={styles.detailContent}>
-                            <h3>Email</h3>
-                            <p>enquiry@houseoffashion.com<br />support@houseoffashion.com</p>
+                            <h3>Email Us</h3>
+                            <p>enquiry@houseoffashiontky.com<br />support@houseoffashiontky.com</p>
                         </div>
                     </div>
                 </section>
@@ -58,7 +57,7 @@ export default function ContactPage() {
                 <section className={styles.formSide}>
                     <div className={styles.formWrapper}>
                         <h2>Send an Enquiry</h2>
-                        <p>Fill out the form below and our designer will contact you within 24 hours.</p>
+                        <p>Fill out the form below and our designer will get back to you with measurements & pricing details.</p>
 
                         <form className={styles.form} onSubmit={handleSubmit}>
                             <div className={styles.inputGroup}>
@@ -108,23 +107,25 @@ export default function ContactPage() {
                                     <option>Blouse Stitching</option>
                                     <option>Lehenga Customization</option>
                                     <option>Salwar / Chudidhar</option>
-                                    <option>Uniform Service</option>
+                                    <option>Western Gowns & Maxis</option>
+                                    <option>Kids Wear & Frocks</option>
+                                    <option>School/College Uniforms</option>
                                     <option>Other / Consultation</option>
                                 </select>
                             </div>
 
                             <div className={`${styles.inputGroup} ${styles.fullWidth}`}>
-                                <label htmlFor="message">Your Message / Requirements</label>
+                                <label htmlFor="message">Your Message / Specific Requirements</label>
                                 <textarea 
                                     id="message" 
                                     className={styles.textarea} 
-                                    placeholder="Tell us about your requirements..."
+                                    placeholder="Briefly describe your dress stitching requirements (e.g. puff sleeves, canvas lining, neck embroidery pattern)..."
                                     value={formData.message}
                                     onChange={(e) => setFormData({...formData, message: e.target.value})}
                                 ></textarea>
                             </div>
 
-                            <button type="submit" className="btn btn-primary submitBtn">
+                            <button type="submit" className={`btn btn-primary ${styles.submitBtn}`}>
                                 Send Message &rarr;
                             </button>
                         </form>

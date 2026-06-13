@@ -5,24 +5,24 @@ import styles from "./FAQ.module.css";
 
 const faqData = [
     {
-        question: "How long does it take to stitch a blouse or salwar suit?",
-        answer: "For regular stitching, it takes 3-5 days. For bridal and heavy embroidery work, we recommend booking at least 15-20 days in advance to ensure perfection."
+        question: "How long does it take to stitch a designer blouse or salwar suit?",
+        answer: "For standard stitching, our turnaround time is 3 to 5 days. For bridal work and intricate Aari hand embroidery, we recommend booking at least 15 to 20 days in advance to ensure the highest quality craftsmanship."
     },
     {
-        question: "Do you provide fabric or should I bring my own?",
-        answer: "We primarily focus on stitching, so we recommend you bring your own fabric. However, we do have a selection of lining materials and fancy laces available in-store."
+        question: "Do you offer door step measurement services in Thoothukudi?",
+        answer: "Yes! For wedding ensembles and bulk uniform bookings, we offer home measurement services within Thoothukudi city limits. Please contact us to schedule a date."
     },
     {
-        question: "Do you stitch school uniforms for all schools?",
-        answer: "Yes, we stitch school uniforms for all local schools. We have specific measurements and patterns for different grades (LKG to 12th Std)."
+        question: "Can I bring my own fabric or do you supply it?",
+        answer: "We specialize in custom stitching, so we recommend that you bring your own saree, blouse, or dress material. We do keep high-quality cotton linings, canvas stiffeners, designer laces, and beads in stock."
     },
     {
-        question: "Can I get my dress altered?",
-        answer: "Yes, we provide alteration services for ladies' wear, including fitting adjustments, length reduction, and minor repairs."
+        question: "What are your starting charges for Aari & Maggam work blouses?",
+        answer: "Aari embroidery pricing depends on the design complexity. Simple thread borders start from ₹1,500, while rich grand bridal designs containing heavy zardosi, beads, and stone work range between ₹5,000 to ₹15,000+."
     },
     {
-        question: "What is the cost for Aari embroidery?",
-        answer: "Aari work prices depend on the design complexity. Simple neck designs start from ₹1,500, while heavy bridal work can range from ₹5,000 to ₹15,000+."
+        question: "Do you stitch uniforms for all local schools in Thoothukudi?",
+        answer: "Yes, we stitch school and college uniforms for all educational institutions in Thoothukudi. We are well-acquainted with the specific uniform color schemes and dress patterns of local schools."
     }
 ];
 
@@ -65,10 +65,11 @@ const FAQ = () => {
 
                     <div className={styles.imageWrapper}>
                         <Image
-                            src="/images/aari-bridal.png"
-                            alt="Tailoring FAQ"
+                            src="/images/aari-bridal-new.png"
+                            alt="Ladies Custom Tailoring Studio in Thoothukudi FAQ"
                             fill
                             className={styles.image}
+                            sizes="(max-width: 992px) 100vw, 40vw"
                         />
                     </div>
                 </div>

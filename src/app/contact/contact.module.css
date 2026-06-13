@@ -113,6 +113,7 @@
 }
 
 .submitBtn {
+    grid-column: span 2;
     margin-top: 2rem;
     width: 100%;
     padding: 1.25rem;
@@ -137,6 +138,9 @@
         grid-template-columns: 1fr;
     }
     .fullWidth {
+        grid-column: span 1;
+    }
+    .submitBtn {
         grid-column: span 1;
     }
 }

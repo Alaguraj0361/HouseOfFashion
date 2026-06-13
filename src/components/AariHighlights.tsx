@@ -1,13 +1,30 @@
-"use client";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./AariHighlights.module.css";
 
 const aariHighlights = [
-    { id: 1, title: "Bridal Aari Work", image: "/images/aari-bridal.png", desc: "Intricate handwork for your special day." },
-    { id: 2, title: "Simple Maggam", image: "/images/blouse-1.png", desc: "Elegant designs for festivals and parties." },
-    { id: 3, title: "Heavy Zardosi", image: "/images/blouse-2.png", desc: "Royal look with heavy stone and thread work." },
+    { 
+        id: 1, 
+        romanNum: "I",
+        title: "Grand Bridal Aari", 
+        image: "/images/aari-bridal-heavy-1.png", 
+        desc: "Intricate hand-stitched gold beadwork and royal zardosi embroidery for your big day." 
+    },
+    { 
+        id: 2, 
+        romanNum: "II",
+        title: "Designer Blouses", 
+        image: "/images/blouse-designer.png", 
+        desc: "Modern boutique pattern cuts, perfect prince linings, and custom piping." 
+    },
+    { 
+        id: 3, 
+        romanNum: "III",
+        title: "Maggam Zardosi", 
+        image: "/images/aari-floral-kundan-1.png", 
+        desc: "Royal traditional thread motifs, stone works, and detailed kundan embellishments." 
+    },
 ];
 
 const AariHighlights = () => {
@@ -25,20 +42,36 @@ const AariHighlights = () => {
 
                 <div className={styles.grid}>
                     {aariHighlights.map((item) => (
-                        <div key={item.id} className={styles.card}>
+                        <Link href="/services/aari-embroidery" key={item.id} className={styles.card}>
                             <div className={styles.imageWrapper}>
-                                <Image src={item.image} alt={item.title} fill className={styles.image} />
+                                <Image 
+                                    src={item.image} 
+                                    alt={item.title} 
+                                    fill 
+                                    className={styles.image} 
+                                    sizes="(max-width: 768px) 100vw, 33vw"
+                                />
                             </div>
+                            
+                            <div className={styles.outerFrame}></div>
+                            <div className={styles.innerFrame}></div>
+                            <div className={styles.watermark}>{item.romanNum}</div>
+                            
                             <div className={styles.content}>
                                 <h3 className={styles.title}>{item.title}</h3>
                                 <p className={styles.desc}>{item.desc}</p>
+                                <span className={styles.exploreLink}>
+                                    Explore Styles <span className={styles.arrow}>&rarr;</span>
+                                </span>
                             </div>
-                        </div>
+                        </Link>
                     ))}
                 </div>
 
-                <div className="text-center" style={{ marginTop: '3rem' }}>
-                    <Link href="/aari-embroidery" className="btn btn-primary">View Aari Designs & Pricing</Link>
+                <div className="text-center" style={{ marginTop: "4rem" }}>
+                    <Link href="/services/aari-embroidery" className={`btn ${styles.viewMoreBtn}`}>
+                        View Aari Designs & Pricing
+                    </Link>
                 </div>
             </div>
         </section>

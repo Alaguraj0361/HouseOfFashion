@@ -1,60 +1,301 @@
 .container {
-    background-color: #fff;
+    background-color: var(--background-color);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle luxury texture backdrop */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 80% 20%, rgba(74, 14, 23, 0.03) 0%, transparent 60%),
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 60%);
+    pointer-events: none;
 }
 
 .intro {
     max-width: 700px;
-    margin: 0 auto 3rem auto;
-    color: #666;
-    line-height: 1.6;
+    margin: -1.5rem auto 4.5rem auto;
+    color: var(--text-color);
+    opacity: 0.85;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    font-style: italic;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 992px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
 }
 
 .card {
     position: relative;
-    border-radius: 8px;
+    height: 480px;
+    border-radius: var(--border-radius-md);
     overflow: hidden;
-    group: hover;
+    background: var(--theme-dark);
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 50px rgba(74, 14, 23, 0.25);
+    border-color: var(--primary-color);
 }
 
 .imageWrapper {
-    height: 350px;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    position: relative;
+    height: 100%;
+    z-index: 0;
 }
 
 .image {
     object-fit: cover;
-    transition: transform 0.5s ease;
+    filter: brightness(0.9) contrast(1.02);
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .card:hover .image {
-    transform: scale(1.1);
+    transform: scale(1.08) rotate(1deg);
+    filter: brightness(0.65) contrast(1.1) sepia(0.12);
 }
 
+/* Double border luxury frame */
+.outerFrame {
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.18);
+    border-radius: calc(var(--border-radius-md) - 2px);
+    pointer-events: none;
+    z-index: 2;
+    transition: border-color 0.6s ease, inset 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.innerFrame {
+    position: absolute;
+    inset: 20px;
+    border: 1px dashed rgba(212, 175, 55, 0.12);
+    border-radius: calc(var(--border-radius-md) - 6px);
+    pointer-events: none;
+    z-index: 2;
+    transition: border-color 0.6s ease, inset 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .outerFrame {
+    border-color: rgba(212, 175, 55, 0.65);
+    inset: 15px;
+}
+
+.card:hover .innerFrame {
+    border-color: rgba(212, 175, 55, 0.35);
+    inset: 22px;
+}
+
+/* Giant Watermarked Roman Numeral */
+.watermark {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    font-family: var(--font-playfair), serif;
+    font-size: 6.5rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary-color);
+    opacity: 0.05;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .watermark {
+    opacity: 0.12;
+    transform: scale(1.15) translateY(5px);
+}
+
+/* Card Content Overlay styling */
 .content {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    padding: 2rem;
-    background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
-    color: #fff;
+    padding: 2.2rem;
+    background: linear-gradient(
+        to top,
+        rgba(26, 5, 10, 0.95) 0%,
+        rgba(26, 5, 10, 0.7) 60%,
+        rgba(26, 5, 10, 0) 100%
+    );
+    color: var(--light-text);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
 }
 
 .title {
-    font-family: var(--font-playfair);
-    font-size: 1.5rem;
+    font-family: var(--font-playfair), serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--light-text);
+    margin: 0 0 0.5rem 0;
+    transition: color 0.5s ease;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.card:hover .title {
     color: var(--primary-color);
-    margin-bottom: 0.5rem;
 }
 
 .desc {
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.9);
+    font-family: var(--font-outfit), sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #E6DFD5;
+    margin: 0 0 1rem 0;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transform: translateY(15px);
+    transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.card:hover .desc {
+    opacity: 0.95;
+    max-height: 100px;
+    transform: translateY(0);
+}
+
+.exploreLink {
+    font-family: var(--font-outfit), sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--primary-color);
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.3s ease;
+    margin-top: 0.25rem;
+}
+
+.card:hover .exploreLink {
+    color: var(--light-text);
+}
+
+.arrow {
+    margin-left: 6px;
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .arrow {
+    transform: translateX(5px);
+}
+
+/* Premium Button CTA Refinishing */
+.viewMoreBtn {
+    background-color: var(--theme-color);
+    color: var(--light-text);
+    border: 2px solid var(--theme-color);
+    box-shadow: var(--shadow-md);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.viewMoreBtn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--primary-color);
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease-in-out;
+}
+
+.viewMoreBtn:hover {
+    color: var(--secondary-color);
+    border-color: var(--primary-color);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(212, 175, 55, 0.3);
+}
+
+.viewMoreBtn:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Subtle lighting sweep sheen reflection */
+.card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.05) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-25deg);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.card:hover::after {
+    left: 150%;
+    transition: left 1.2s ease-in-out;
+}
+
+/* Adjust card aspect ratios and padding on smaller viewports */
+@media (max-width: 768px) {
+    .card {
+        height: 420px;
+    }
+    .content {
+        padding: 1.75rem;
+    }
+    .title {
+        font-size: 1.4rem;
+    }
 }

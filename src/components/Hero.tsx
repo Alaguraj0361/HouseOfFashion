@@ -6,19 +6,19 @@ import styles from "./Hero.module.css";
 
 const slides = [
     {
-        image: "/images/hero-bg.png",
+        image: "/images/hero-bg-new.png",
         title: "Refining Elegance, Stitch by Stitch",
-        subtitle: "Exclusive Ladies Tailoring for Blouses, Chudidhars, and Designer Wear."
+        subtitle: "Exclusive Ladies Tailoring for Blouses, Chudidhars, and Designer Wear in Thoothukudi."
     },
     {
-        image: "/images/service-chudidhar.png",
+        image: "/images/salwar-designer.png",
         title: "Precision in Every Measure",
         subtitle: "Experience the perfect fit with our expert craftsmanship and attention to detail."
     },
     {
-        image: "/images/service-gown.png",
+        image: "/images/gown-reception.png",
         title: "Contemporary Styles, Traditional Roots",
-        subtitle: "From wedding ensembles to daily wear, we bring your fashion dreams to life."
+        subtitle: "From wedding ensembles to daily wear, we bring your fashion boutique dreams to life."
     }
 ];
 
