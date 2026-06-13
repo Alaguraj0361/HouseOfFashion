@@ -1,0 +1,60 @@
+.container {
+    background-color: #fff;
+}
+
+.intro {
+    max-width: 700px;
+    margin: 0 auto 3rem auto;
+    color: #666;
+    line-height: 1.6;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    group: hover;
+}
+
+.imageWrapper {
+    height: 350px;
+    width: 100%;
+    position: relative;
+}
+
+.image {
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover .image {
+    transform: scale(1.1);
+}
+
+.content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+    color: #fff;
+}
+
+.title {
+    font-family: var(--font-playfair);
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.desc {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.9);
+}

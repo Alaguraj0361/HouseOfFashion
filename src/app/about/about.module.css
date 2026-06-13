@@ -1,0 +1,236 @@
+.hero {
+    height: 60vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('/images/about-us-new.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    margin-top: 80px;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    color: var(--primary-color);
+}
+
+.story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    padding: 7rem 0;
+}
+
+.storyContent h2 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+}
+
+.storyContent p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 1.5rem;
+}
+
+.storyImageWrapper {
+    position: relative;
+    height: 600px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: -20px 20px 0px var(--primary-color);
+}
+
+.processSection {
+    background-color: var(--section-bg);
+    padding: 10rem 0;
+    overflow: hidden;
+}
+
+.processContainer {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Connecting Line */
+.processContainer::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 10px,
+        var(--primary-color) 10px,
+        var(--primary-color) 20px
+    );
+    transform: translateX(-50%);
+}
+
+.processItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12rem;
+    position: relative;
+    width: 100%;
+}
+
+.processItem:last-child {
+    margin-bottom: 0;
+}
+
+.processItem:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.processCard {
+    width: 45%;
+    background: #fff;
+    padding: 3rem;
+    border-radius: 2px;
+    box-shadow: 20px 20px 60px rgba(0,0,0,0.03);
+    position: relative;
+    z-index: 2;
+    border: 1px solid #f0f0f0;
+}
+
+.processItem:nth-child(odd) .processCard {
+    text-align: right;
+}
+
+.processImage {
+    width: 45%;
+    height: 400px;
+    position: relative;
+    z-index: 1;
+    filter: grayscale(0.2);
+    transition: filter 0.5s ease;
+}
+
+.processItem:hover .processImage {
+    filter: grayscale(0);
+}
+
+.processImage::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: -20px;
+    bottom: -20px;
+    border: 2px solid var(--primary-color);
+    z-index: -1;
+}
+
+.processItem:nth-child(even) .processImage::after {
+    left: -20px;
+    right: 20px;
+}
+
+.stepNumberBig {
+    font-size: 8rem;
+    font-family: var(--font-playfair);
+    color: var(--primary-color);
+    opacity: 0.1;
+    position: absolute;
+    top: -4rem;
+    z-index: -1;
+}
+
+.processItem:nth-child(odd) .stepNumberBig {
+    right: 2rem;
+}
+
+.processItem:nth-child(even) .stepNumberBig {
+    left: 2rem;
+}
+
+.processCard h3 {
+    font-size: 2rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.processCard p {
+    color: #666;
+    line-height: 1.8;
+}
+
+@media (max-width: 992px) {
+    .processContainer::before {
+        display: none;
+    }
+    .processItem, .processItem:nth-child(even) {
+        flex-direction: column;
+        margin-bottom: 6rem;
+    }
+    .processCard, .processImage {
+        width: 100%;
+    }
+    .processCard {
+        margin-top: 2rem;
+        text-align: center !important;
+    }
+    .stepNumberBig {
+        font-size: 5rem;
+        top: -2rem;
+        left: 50% !important;
+        transform: translateX(-50%);
+    }
+}
+
+.valuesSection {
+    padding: 7rem 0;
+}
+
+.valuesGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-top: 3rem;
+}
+
+.valueCard {
+    padding: 3rem;
+    background: #fff;
+    border: 1px solid #eee;
+    text-align: center;
+    transition: all 0.4s ease;
+}
+
+.valueCard:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    border-color: var(--primary-color);
+}
+
+.valueIcon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+@media (max-width: 992px) {
+    .story {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .storyImageWrapper {
+        height: 400px;
+        order: -1;
+    }
+    .processGrid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .valuesGrid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,78 @@
+.footer {
+    background-color: #111;
+    color: #fff;
+    padding-top: 5rem;
+}
+
+.footerContent {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 3rem;
+    padding-bottom: 4rem;
+}
+
+.logoText {
+    font-family: var(--font-playfair);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.gold {
+    color: var(--primary-color);
+}
+
+.desc {
+    color: #aaa;
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+.heading {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.links {
+    list-style: none;
+}
+
+.links li {
+    margin-bottom: 0.8rem;
+}
+
+.links a {
+    color: #aaa;
+    transition: color 0.3s;
+}
+
+.links a:hover {
+    color: var(--primary-color);
+}
+
+.address,
+.contactInfo {
+    color: #aaa;
+    font-style: normal;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+}
+
+.socials {
+    margin-top: 1rem;
+    display: flex;
+    gap: 1rem;
+    color: #fff;
+    /* Icons would go here */
+    font-size: 0.8rem;
+}
+
+.bottom {
+    border-top: 1px solid #333;
+    padding: 1.5rem 0;
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+}
